@@ -1,0 +1,12 @@
+{
+  "rate": 20,
+  "chunk": 5,
+  "execute": 4,
+  "prefetch": 1,
+  "prefetch_grace": 2,
+  "speed": 8.0,
+  "gripper_speed": 0.1,
+  "accel_limits": [300, 300, 300, 300, 300, 300, 3.5],
+  "reset_speed": 1.5,
+  "stop_hold_seconds": 1.0
+}

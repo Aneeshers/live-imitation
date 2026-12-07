@@ -1,0 +1,43 @@
+{
+  "reset": {
+    "left": [0.04940108209848404, 1.0698481798171997, 0.1371404528617859, 0.775730550289154, 0.7681010365486145, 0.12684062123298645, 0.03541523963212967],
+    "right": [1.0660333633422852, 1.0763332843780518, 0.6570916175842285, -0.6849393248558044, -0.1817730963230133, -2.4351491928100586, 0.030556820333003998]
+  },
+  "cameras": {
+    "external": {
+      "crop": [256, 8, 256],
+      "rotate": 0,
+      "controls": {
+        "exposure_auto": 1,
+        "white_balance_temperature_auto": 0,
+        "focus_auto": 0,
+        "gain": 247,
+        "white_balance_temperature": 3362,
+        "focus_absolute": 0,
+        "exposure_absolute": 82
+      }
+    },
+    "wrist": {
+      "crop": [132, 0, 440],
+      "rotate": 0,
+      "controls": {
+        "exposure_auto": 1,
+        "white_balance_temperature_auto": 0,
+        "gain": 0,
+        "white_balance_temperature": 3100,
+        "exposure_absolute": 100
+      }
+    },
+    "wrist_left": {
+      "crop": [164, 68, 344],
+      "rotate": 0,
+      "controls": {
+        "exposure_auto": 1,
+        "white_balance_temperature_auto": 0,
+        "gain": 0,
+        "white_balance_temperature": 3600,
+        "exposure_absolute": 64
+      }
+    }
+  }
+}

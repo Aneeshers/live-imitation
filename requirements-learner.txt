@@ -1,0 +1,9 @@
+--find-links https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+jax==0.4.13
+jaxlib==0.4.13+cuda12.cudnn89
+flax==0.7.2
+optax==0.1.5
+chex==0.1.7
+nvidia-cudnn-cu12==8.9.7.29
+numpy==1.22.4
+h5py

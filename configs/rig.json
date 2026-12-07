@@ -1,0 +1,38 @@
+{
+  "arms": {
+    "left": {
+      "ip": "192.168.1.5"
+    },
+    "right": {
+      "ip": "192.168.1.4"
+    }
+  },
+  "cameras": {
+    "external": {
+      "device": "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:5:1.0-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30
+    },
+    "wrist": {
+      "device": "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:6.1.3:1.0-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30
+    },
+    "wrist_left": {
+      "device": "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:2:1.0-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30
+    }
+  },
+  "pedals": {
+    "device": "/dev/input/by-id/usb-PCsensor_FootSwitch-event-kbd",
+    "keys": {
+      "2": "left",
+      "3": "middle",
+      "4": "right"
+    }
+  }
+}

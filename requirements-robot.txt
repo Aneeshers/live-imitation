@@ -1,0 +1,5 @@
+numpy
+opencv-python-headless
+pygame
+h5py
+trossen-arm==1.10.0

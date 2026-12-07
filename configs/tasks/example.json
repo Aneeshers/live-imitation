@@ -1,0 +1,68 @@
+{
+  "reset": {
+    "left": [-0.33512628078460693, 1.0732814073562622, 0.5510414242744446, -0.25310903787612915, 0.20237277448177338, 0.4037918746471405, 0.03570229560136795],
+    "right": [1.2281605005264282, 0.8199816942214966, 0.6082627773284912, -0.6429770588874817, -0.05283436179161072, -2.3001067638397217, 0.00011421181261539459]
+  },
+  "cameras": {
+    "external": {
+      "crop": [176, 47, 252],
+      "rotate": 0,
+      "controls": {
+        "brightness": 0,
+        "contrast": 30,
+        "saturation": 40,
+        "hue": 0,
+        "gamma": 100,
+        "sharpness": 2,
+        "backlight_compensation": 0,
+        "power_line_frequency": 1,
+        "white_balance_temperature_auto": 0,
+        "exposure_auto": 1,
+        "exposure_auto_priority": 0,
+        "exposure_absolute": 141,
+        "gain": 6,
+        "white_balance_temperature": 3400
+      }
+    },
+    "wrist": {
+      "crop": [97, 0, 480],
+      "rotate": 0,
+      "controls": {
+        "brightness": 0,
+        "contrast": 32,
+        "saturation": 32,
+        "hue": 0,
+        "gamma": 100,
+        "sharpness": 2,
+        "backlight_compensation": 0,
+        "power_line_frequency": 1,
+        "white_balance_temperature_auto": 0,
+        "exposure_auto": 1,
+        "exposure_auto_priority": 0,
+        "exposure_absolute": 141,
+        "gain": 6,
+        "white_balance_temperature": 3400
+      }
+    },
+    "wrist_left": {
+      "crop": [69, 0, 480],
+      "rotate": 0,
+      "controls": {
+        "brightness": 0,
+        "contrast": 32,
+        "saturation": 40,
+        "hue": 0,
+        "gamma": 100,
+        "sharpness": 2,
+        "backlight_compensation": 0,
+        "power_line_frequency": 1,
+        "white_balance_temperature_auto": 0,
+        "exposure_auto": 1,
+        "exposure_auto_priority": 0,
+        "exposure_absolute": 141,
+        "gain": 6,
+        "white_balance_temperature": 3400
+      }
+    }
+  }
+}
