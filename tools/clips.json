@@ -1,0 +1,111 @@
+{
+  "_note": "Every graded clip on the site. src is relative to /Users/aneesh/Documents/robot_video/clips. start and dur are in source seconds, speed is the playback speed-up. frame is the source time of the still used by the grading tool. segments (hero_power only) overrides start/dur/speed with several [start, end, speed] pieces.",
+  "root": "/Users/aneesh/Documents/robot_video/clips",
+  "clips": [
+    {
+      "name": "hero_power",
+      "src": "power on/A001_11240013_C204.mov",
+      "segments": [
+        [
+          1.3,
+          4.6,
+          1
+        ],
+        [
+          4.6,
+          7.8,
+          3
+        ]
+      ],
+      "frame": 4.0,
+      "audio": [
+        1.3,
+        4.37
+      ]
+    },
+    {
+      "name": "hero_match",
+      "src": "match_striking/telephoto/far2.mov",
+      "start": 4.584,
+      "dur": 7.384,
+      "speed": 1,
+      "frame": 8.0,
+      "audio": [
+        4.584,
+        7.384
+      ]
+    },
+    {
+      "name": "paper_cutting",
+      "src": "paper_cutting/A001_11271358_C225.mov",
+      "start": 0,
+      "dur": 11,
+      "speed": 1,
+      "frame": 5
+    },
+    {
+      "name": "match_striking",
+      "src": "match_striking/telephoto/close2(better).mov",
+      "start": 0,
+      "dur": 9.5,
+      "speed": 1,
+      "frame": 5
+    },
+    {
+      "name": "wine_pouring",
+      "src": "wine_pouring/telephoto/side1.mov",
+      "start": 0,
+      "dur": 20,
+      "speed": 1,
+      "frame": 10
+    },
+    {
+      "name": "take_photo",
+      "src": "camera/A001_12030528_C323 2.mov",
+      "start": 9,
+      "dur": 9,
+      "speed": 1,
+      "frame": 13
+    },
+    {
+      "name": "bow_arrow",
+      "src": "bow_arrow_daylight/A001_12021503_C310.mov",
+      "start": 5,
+      "dur": 10.08,
+      "speed": 1,
+      "frame": 9
+    },
+    {
+      "name": "egg_cracking",
+      "src": "egg_cracking/A001_11302358_C240.mov",
+      "start": 5,
+      "dur": 5,
+      "speed": 1,
+      "frame": 7.5
+    },
+    {
+      "name": "wax_sealing",
+      "src": "wax_sealing/A001_12010441_C266.mov",
+      "start": 25,
+      "dur": 9,
+      "speed": 1,
+      "frame": 29
+    },
+    {
+      "name": "coffee_pour",
+      "src": "coffee_pour/A001_12021139_C289.mov",
+      "start": 13,
+      "dur": 6,
+      "speed": 1,
+      "frame": 16
+    },
+    {
+      "name": "needle_threading",
+      "src": "needle_threading/telephoto/success/A001_11201031_C044.mov",
+      "start": 0,
+      "dur": 19.5,
+      "speed": 1,
+      "frame": 9
+    }
+  ]
+}

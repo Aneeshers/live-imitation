@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grade clips (local only)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>body { padding: 24px; } .page { max-width: 1100px; margin: 0 auto; }</style>
+</head>
+<body>
+  <!-- Local grading tool: http://127.0.0.1:8000/tools/grader/?clips=needle_threading (omit ?clips for all). Never published. -->
+  <main class="page"><h2>Grade clips</h2><div id="grader"></div></main>
+  <script src="/tools/grader/clips.js"></script>
+  <script>
+    const only = new URLSearchParams(location.search).get("clips");
+    if (only) window.GRADE_CLIPS = window.GRADE_CLIPS.filter((n) => only.split(",").includes(n));
+  </script>
+  <script src="/tools/grader/grade.js"></script>
+</body>
+</html>

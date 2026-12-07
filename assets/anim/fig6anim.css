@@ -1,0 +1,57 @@
+/* Fig6Anim: animated results figure (paper Figure 6). Square corners everywhere. */
+.fig6anim {
+  width: 100%;
+  background: #fff;
+  color: #1A1A1A;
+  font-family: var(--font, "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif);
+  font-weight: normal;
+}
+.fig6anim * { border-radius: 0; font-weight: normal; }
+.fig6anim .f6-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 16px; margin: 0 0 10px;
+}
+.fig6anim .f6-stat { margin: 0; font-size: 16px; line-height: 1.35; flex: 1 1 300px; }
+.fig6anim .f6-stat-v { font-size: 22px; color: #2C6FAD; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fig6anim .f6-stat-l { color: #1A1A1A; }
+.fig6anim .f6-toggles { display: inline-flex; flex: 0 0 auto; }
+.fig6anim .f6-toggle {
+  font: inherit; font-size: 14px; line-height: 1.2;
+  padding: 5px 10px; margin: 0;
+  background: #fff; color: #6B6B6B;
+  border: 1px solid #BBBBBB; border-radius: 0;
+  cursor: pointer;
+}
+.fig6anim .f6-toggle + .f6-toggle { margin-left: -1px; }
+.fig6anim .f6-toggle[aria-pressed="true"] { color: #1A1A1A; background: #F2F2F2; border-color: #333333; position: relative; z-index: 1; }
+.fig6anim .f6-toggle:hover { color: #1A1A1A; }
+.fig6anim .f6-toggle:focus-visible, .fig6anim .f6-replay:focus-visible { outline: 1px dotted #2C6FAD; outline-offset: 2px; }
+.fig6anim .f6-svg { width: 100%; }
+.fig6anim .f6-svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig6anim .f6-svg svg text { font-family: inherit; font-weight: normal; }
+.fig6anim .f6-svg svg text.f6-halo { stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; paint-order: stroke fill; }
+.fig6anim .f6-callouts { display: grid; margin: 6px 0 10px; min-height: 1.4em; }
+.fig6anim .f6-call {
+  grid-area: 1 / 1; margin: 0; font-size: 16px; line-height: 1.35; font-style: italic; color: #2C6FAD;
+  text-align: center;
+}
+.fig6anim .f6-legend { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.fig6anim .f6-leg-row { display: flex; flex-wrap: wrap; gap: 4px 22px; justify-content: center; }
+.fig6anim .f6-leg-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.fig6anim .f6-sw { display: inline-block; width: 22px; height: 11px; border: 1px solid #333333; box-sizing: border-box; }
+.fig6anim .f6-foot { display: flex; justify-content: flex-end; min-height: 20px; }
+.fig6anim .f6-replay {
+  font: inherit; font-style: italic; font-size: 13px; color: #6B6B6B;
+  background: none; border: 0; border-radius: 0; padding: 2px 4px; cursor: pointer;
+  opacity: 0; visibility: hidden; transition: opacity .4s ease;
+}
+.fig6anim.f6-done .f6-replay { opacity: .85; visibility: visible; }
+.fig6anim .f6-replay:hover { color: #2C6FAD; opacity: 1; }
+.fig6anim.f6-narrow .f6-stat { font-size: 15px; }
+.fig6anim.f6-narrow .f6-stat-v { font-size: 19px; }
+.fig6anim.f6-narrow .f6-call { font-size: 15px; }
+.fig6anim.f6-narrow .f6-legend { font-size: 13px; gap: 3px; }
+.fig6anim.f6-narrow .f6-leg-row { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 3px 14px; justify-content: start; }
+.fig6anim.f6-narrow .f6-leg-item { white-space: normal; align-items: flex-start; line-height: 1.25; }
+.fig6anim.f6-narrow .f6-sw { flex: 0 0 auto; margin-top: 2px; }
+.fig6anim.f6-narrow .f6-toggle { font-size: 13px; padding: 4px 8px; }

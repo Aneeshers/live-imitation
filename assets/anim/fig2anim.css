@@ -1,0 +1,30 @@
+/* Fig2Anim: scroll-triggered Figure 2 animations */
+.fig2anim {
+  position: relative;
+  width: 100%;
+  font-family: var(--font, "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif);
+  background: #fff;
+}
+.fig2anim-svg { width: 100%; }
+.fig2anim-svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig2anim-svg svg text {
+  font-family: inherit;
+  font-weight: normal;
+}
+.fig2anim-replay {
+  display: block;
+  margin: 2px 0 0 auto;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font: italic 13px/1.2 var(--font, "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif);
+  border-radius: 0;
+  color: #6B6B6B;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, color .2s ease;
+}
+.fig2anim-done .fig2anim-replay { opacity: .85; visibility: visible; }
+.fig2anim-replay:hover, .fig2anim-replay:focus-visible { color: #2C6FAD; opacity: 1; }
+.fig2anim-replay:focus-visible { outline: 1px dotted #2C6FAD; outline-offset: 1px; border-radius: 0; }

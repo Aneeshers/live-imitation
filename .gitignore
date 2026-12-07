@@ -1,0 +1,6 @@
+# Never publish raw footage or anything derived from it before grading and trimming.
+# tools/grader holds ungraded Apple Log stills for the local grading tool; tools/luts are rebuilt from tools/grade.json.
+tools/grader/frames/
+tools/luts/
+tools/fonts/
+.DS_Store

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Imitation: Video</title>
+    <meta name="description" content="The Live Imitation video. A robot policy trained from random weights while the operator intervenes, learning nine real-world bimanual tasks in under an hour from power-on." />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:title" content="Live Imitation: Robot Learning in Minutes" />
+    <meta property="og:description" content="The Live Imitation video." />
+    <meta property="og:image" content="https://aneeshers.github.io/live-imitation/assets/og_image.jpg" />
+    <meta property="og:url" content="https://aneeshers.github.io/live-imitation/video/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://aneeshers.github.io/live-imitation/assets/og_image.jpg" />
+    <script>
+      // This page is the link to share for the video (https://aneeshers.github.io/live-imitation/video/).
+      //   REDIRECT  set it to the tweet's URL to send every visitor there. It wins over SRC.
+      //   SRC       set it to a file in this folder (e.g. "live_imitation.mp4") to play the video here.
+      //   POSTER    optional still shown before the video plays.
+      // With both empty, the page forwards to the website until the video is ready.
+      var REDIRECT = "";
+      var SRC = "";
+      var POSTER = "";
+      if (REDIRECT) location.replace(REDIRECT);
+      else if (!SRC) location.replace("../");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" />
+    <style>
+      :root { --bg: #ffffff; --ink: #1a1a1a; --muted: #5b5f66; --line: #dcdfe4; --accent: #2c6fad; --link: #3d4f73; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) { --bg: #0f1115; --ink: #e6edf3; --muted: #9aa3ad; --line: #2a2f36; --accent: #6fa8dc; --link: #9bb3d9; }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--ink); }
+      body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+      main { width: min(1100px, calc(100vw - 32px)); margin: 0 auto; padding: 40px 0 56px; }
+      h1 { margin: 0 0 20px; font-size: clamp(1.4rem, 3.4vw, 2.1rem); font-weight: 600; letter-spacing: -0.01em; text-align: center; }
+      h1 a { color: inherit; text-decoration: none; }
+      h1 .blue { color: var(--accent); }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+      nav a { padding: 7px 14px; border: 1px solid var(--line); color: var(--link); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+      nav a:hover { border-color: var(--link); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><a href="../"><span class="blue">Live Imitation:</span> Robot Learning in Minutes</a></h1>
+      <video id="v" controls playsinline preload="metadata"></video>
+      <nav>
+        <a href="../">Website</a>
+        <a href="https://github.com/Aneeshers/live-imitation">Code</a>
+      </nav>
+    </main>
+    <script>
+      var v = document.getElementById("v");
+      if (SRC) { if (POSTER) v.poster = POSTER; v.src = SRC; }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure animations</title>
+<style>
+  @font-face { font-family: "Pagella"; src: url("../fonts/texgyrepagella-regular.otf"); font-style: normal; }
+  @font-face { font-family: "Pagella"; src: url("../fonts/texgyrepagella-italic.otf"); font-style: italic; }
+  :root { --font: "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif; }
+  body { margin: 0; background: #fff; color: #1A1A1A; font-family: var(--font); }
+  main { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
+  main.wide { max-width: 1040px; padding-top: 0; }
+  p.lead { font-size: 18px; line-height: 1.45; margin: 26px 0 10px; }
+  .anim { margin-bottom: 8px; }
+  .spacer { height: 0; }
+  body.scrolltest .spacer { height: 110vh; }
+  .fontpick { font-size: 14px; color: #6B6B6B; margin: 0 0 6px; }
+  .fontpick select { font: inherit; border: 1px solid #BBB; border-radius: 0; background: #fff; }
+  body.only-fig6 main.fig2 { display: none; }
+  body.only-fig2 main.wide { display: none; }
+  main.fig1 { max-width: 852px; padding-bottom: 0; }
+  /* stand-ins for the site's styles.css box rules */
+  main.fig1 .bubbles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
+  main.fig1 .bubble { padding: 6px 14px; border: 1px solid transparent; color: #7a2a2a; font-size: 0.98rem; background: #FAEEEE; }
+  main.fig1 .bubble .cite { font-size: 0.8em; }
+  main.fig1 .mech-lead { text-align: center; color: #5b5f66; margin: 0 0 14px; }
+  body.only-fig1 main:not(.fig1), body.only-fig2 main.fig1, body.only-fig6 main.fig1 { display: none; }
+</style>
+<link rel="stylesheet" href="fig2anim.css">
+<link rel="stylesheet" href="fig6anim.css">
+<link rel="stylesheet" href="fig1anim.css">
+</head>
+<body>
+<main class="fig1">
+  <p class="lead">Today&rsquo;s methods optimize for <em>sample</em> efficiency, not <em>time</em> efficiency.</p>
+  <p class="mech-lead">To extract as much learning as possible from each real-world sample, they add machinery</p>
+  <div class="anim" id="fig1"><div class="bubbles boxed mech"><span class="bubble" data-kind="offline" data-i="0">offline demonstrations <span class="cite">[1, 2]</span></span><span class="bubble" data-kind="offline" data-i="1">offline pretraining <span class="cite">[1, 2]</span></span><span class="bubble" data-kind="offline" data-i="2">offline data for value learning <span class="cite">[3, 4]</span></span><span class="bubble" data-kind="offline" data-i="3">reward classifiers <span class="cite">[4, 5]</span></span><span class="bubble" data-kind="compute" data-i="4">many gradient updates per sample <span class="cite">[6, 7]</span></span><span class="bubble" data-kind="compute" data-i="5">ensembles of critics <span class="cite">[6, 3]</span></span><span class="bubble" data-kind="compute" data-i="6">joint imitation and RL objectives <span class="cite">[8, 5]</span></span><span class="bubble" data-kind="rounds" data-i="7">retraining rounds <span class="cite">[9, 1]</span></span></div></div>
+</main>
+<main class="fig2">
+  <p class="fontpick">Font <select id="font">
+    <option value='"Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif'>Pagella</option>
+    <option value='Georgia, serif'>Georgia</option>
+    <option value='"Helvetica Neue", Helvetica, Arial, sans-serif'>Helvetica</option>
+    <option value='"Avenir Next", Avenir, sans-serif'>Avenir</option>
+  </select></p>
+  <div class="spacer"></div>
+  <p class="lead">First, we made batch-online interactive learning fully online.</p>
+  <div class="anim" data-anim="online"></div>
+  <p class="lead">Updating the deployed policy more often makes learning more sample efficient.</p>
+  <div class="anim" data-anim="deploy"></div>
+  <p class="lead">Then we removed the offline stage entirely.</p>
+  <div class="anim" data-anim="collapse"></div>
+</main>
+<main class="wide">
+  <p class="lead">Wall-clock efficient, and sample efficient.</p>
+  <div class="anim" id="fig6"></div>
+  <div class="spacer"></div>
+</main>
+<script src="../results.js"></script>
+<script src="fig2anim.js"></script>
+<script src="fig6anim.js"></script>
+<script src="fig1anim.js"></script>
+<script>
+  // Test hooks
+  //   ?play=now   start everything at once        ?t=2.5   freeze every animation at 2.5 s (fig6 too)
+  //   ?w=360      narrow the columns to 360 px     ?scroll  add spacers to try the scroll trigger
+  //   ?only=fig6 / ?only=fig2 / ?only=fig1                      ?view=power  fig6 final state in the power-on view
+  //   ?font=Georgia  switch the font after load (fires `fontchange`, as the site does)
+  const q = new URLSearchParams(location.search);
+  if (q.has('w')) document.querySelectorAll('main').forEach(m => m.style.maxWidth = (+q.get('w') + 32) + 'px');
+  if (q.has('scroll')) document.body.classList.add('scrolltest');
+  if (q.has('only')) document.body.classList.add('only-' + q.get('only'));
+  const ctls = [...document.querySelectorAll('[data-anim]')].map(el => Fig2Anim.mount(el, el.dataset.anim));
+  const f6 = Fig6Anim.mount(document.getElementById('fig6'));
+  ctls.push(f6);
+  const f1 = Fig1Anim.mount(document.getElementById('fig1'));
+  ctls.push(f1);
+  const sel = document.getElementById('font');
+  const setFont = v => {
+    document.documentElement.style.setProperty('--font', v);
+    document.dispatchEvent(new Event('fontchange'));
+  };
+  sel.addEventListener('change', () => setFont(sel.value));
+  if (q.has('font')) {
+    const o = [...sel.options].find(o => o.text === q.get('font'));
+    if (o) { sel.value = o.value; setTimeout(() => setFont(o.value), 30); }
+  }
+  if (q.has('t')) {
+    const t = parseFloat(q.get('t'));
+    const go = () => ctls.forEach(c => { c.stopObserving(); c.seek(t); if (q.get('view') === 'power') f6.view('power', true); if (q.get('view') === 'samples') f1.view('samples', true); });
+    go(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 80));
+  } else if (q.get('play') === 'now') ctls.forEach(c => { c.stopObserving(); c.play(); });
+</script>
+</body>
+</html>

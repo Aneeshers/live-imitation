@@ -1,0 +1,13 @@
+{
+  "global": { "exposure": 1, "temperature": 0, "tint": 0, "saturation": 1.1 },
+  "clips": {
+    "hero_match": { "exposure": 0.3, "temperature": 0, "tint": 0 },
+    "match_striking": { "exposure": 0.15, "temperature": 0, "tint": 0 },
+    "paper_cutting": { "exposure": 0.15, "temperature": 0, "tint": 0 },
+    "wine_pouring": { "exposure": 0.4, "temperature": 0, "tint": 0 },
+    "bow_arrow": { "exposure": 0.85, "temperature": 0, "tint": 0 },
+    "wax_sealing": { "exposure": 0.6, "temperature": 0, "tint": 0 },
+    "egg_cracking": { "exposure": 0.85, "temperature": 0, "tint": 0 },
+    "coffee_pour": { "exposure": 0.4, "temperature": 0, "tint": 0 }
+  }
+}
