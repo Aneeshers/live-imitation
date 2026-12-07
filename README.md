@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://aneeshers.github.io/live-imitation/"><img src="https://img.shields.io/badge/Paper-2c6fad?style=flat-square" alt="Paper"></a>
+  <a href="https://aneeshers.github.io/live-imitation/assets/live_imitation.pdf"><img src="https://img.shields.io/badge/Paper-2c6fad?style=flat-square" alt="Paper"></a>
   <a href="https://aneeshers.github.io/live-imitation/"><img src="https://img.shields.io/badge/Website-2c6fad?style=flat-square" alt="Project website"></a>
   <a href="docs/TUTORIAL.md"><img src="https://img.shields.io/badge/Tutorial-3d4f73?style=flat-square" alt="Tutorial"></a>
   <a href="https://aneeshers.github.io/live-imitation/#minutes"><img src="https://img.shields.io/badge/Video-3d4f73?style=flat-square" alt="Video"></a>
