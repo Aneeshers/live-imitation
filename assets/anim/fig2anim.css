@@ -2,7 +2,7 @@
 .fig2anim {
   position: relative;
   width: 100%;
-  font-family: var(--font, "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif);
+  font-family: var(--font, "Inter", "Helvetica Neue", Arial, sans-serif);
   background: #fff;
 }
 .fig2anim-svg { width: 100%; }
@@ -17,7 +17,7 @@
   padding: 2px 4px;
   border: 0;
   background: none;
-  font: italic 13px/1.2 var(--font, "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif);
+  font: italic 13px/1.2 var(--font, "Inter", "Helvetica Neue", Arial, sans-serif);
   border-radius: 0;
   color: #6B6B6B;
   cursor: pointer;

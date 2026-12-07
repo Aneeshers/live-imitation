@@ -6,15 +6,6 @@ window.PAPER_SITE = {
       "Live imitation trains a robot policy from random weights while the operator intervenes and deploys the latest weights at every policy query. Across nine real-world bimanual tasks, with optional RL, it reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour.",
     ogImage: "https://aneeshers.github.io/live-imitation/assets/og_image.jpg",
   },
-  // font picker at the top of the page, for choosing the site font with co-authors (the first one is the default)
-  fonts: [
-    { name: "Inter", stack: '"Inter", "Helvetica Neue", Arial, sans-serif' },
-    { name: "IBM Plex Sans", stack: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif' },
-    { name: "Helvetica", stack: '"Helvetica Neue", Helvetica, Arial, sans-serif' },
-    { name: "Source Serif", stack: '"Source Serif 4", Georgia, serif' },
-    { name: "EB Garamond", stack: '"EB Garamond", Garamond, serif' },
-    { name: "Palatino", stack: '"Pagella", "Palatino Linotype", Palatino, serif' },
-  ],
   paper: {
     titleLead: "Live Imitation:",
     titleRest: "Robot Learning in Minutes",

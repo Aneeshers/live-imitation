@@ -43,31 +43,6 @@
     return `<img src="${src}" alt="${alt || ""}" loading="lazy" />`;
   }
 
-  // ---------- font picker ----------
-
-  function setupFonts() {
-    const fonts = data.fonts || [];
-    const bar = $("fontbar");
-    if (!fonts.length || !bar) return;
-    bar.innerHTML = `<span class="fontbar-label">For feedback, which font looks best?</span>${fonts
-      .map((f, i) => `<button type="button" data-i="${i}" style="font-family:${f.stack.replace(/"/g, "&quot;")}">${f.name}</button>`)
-      .join("")}`;
-    function apply(i) {
-      const f = fonts[i] || fonts[0];
-      root.style.setProperty("--font", f.stack);
-      bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.i) === i));
-      store.set("li-font", f.name);
-      document.dispatchEvent(new CustomEvent("fontchange", { detail: f }));
-    }
-    bar.addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (b) apply(Number(b.dataset.i));
-    });
-    let i = fonts.findIndex((f) => f.name === store.get("li-font"));
-    if (i < 0) i = 0;
-    apply(i);
-  }
-
   // ---------- citations ----------
 
   const order = [];
@@ -595,7 +570,6 @@
   }
 
   updateMetadata();
-  setupFonts();
   renderHero();
   renderSections();
   renderFooter();

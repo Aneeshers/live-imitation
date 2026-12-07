@@ -3,7 +3,7 @@
   width: 100%;
   background: #fff;
   color: #1A1A1A;
-  font-family: var(--font, "Pagella", "Palatino Linotype", Palatino, "Book Antiqua", serif);
+  font-family: var(--font, "Inter", "Helvetica Neue", Arial, sans-serif);
   font-weight: normal;
 }
 .fig6anim * { border-radius: 0; font-weight: normal; }

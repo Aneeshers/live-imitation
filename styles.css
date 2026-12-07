@@ -1,12 +1,6 @@
 /* Live Imitation project page. Layout from the realtime-rl paper template; colors from the paper
    (steel blue #2C6FAD for ours, brick red #C94040 for cost, link #3D4F73). Square corners everywhere. */
 
-
-@font-face { font-family: "Pagella"; src: url("assets/fonts/texgyrepagella-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Pagella"; src: url("assets/fonts/texgyrepagella-italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Pagella"; src: url("assets/fonts/texgyrepagella-bold.otf") format("opentype"); font-weight: 600 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Pagella"; src: url("assets/fonts/texgyrepagella-bolditalic.otf") format("opentype"); font-weight: 600 700; font-style: italic; font-display: swap; }
-
 :root {
   --bg: #ffffff;
   --ink: #1a1a1a;
@@ -305,14 +299,6 @@ b, strong { font-weight: 600; }
 }
 .hl-blue { background: var(--tint-blue); padding: 1px 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
-/* font picker (for choosing the site font with co-authors) */
-.fontbar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
-  padding: 7px 12px; background: rgba(255, 255, 255, .95); border-bottom: 1px solid var(--line); font-size: 0.85rem; }
-.fontbar-label { color: var(--muted); margin-right: 4px; }
-.fontbar button { padding: 3px 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.85rem; cursor: pointer; }
-.fontbar button:hover { border-color: var(--ink); }
-.fontbar button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
-@media (max-width: 619px) { .fontbar { position: static; gap: 4px; padding: 6px 8px; } .fontbar button { font-size: 0.78rem; padding: 2px 7px; } }
 
 /* nothing may widen the page on phones (animation SVGs draw off-canvas pieces before they slide in) */
 .site { overflow-x: clip; }
