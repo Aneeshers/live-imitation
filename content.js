@@ -31,7 +31,7 @@ window.PAPER_SITE = {
       { name: "IRIS Lab", logo: "assets/icons/iris_logo_horizontal.png", href: "https://irislab.stanford.edu", wordmark: true },
     ],
     links: [
-      { label: "Paper", href: "#", icon: "assets/icons/pdf.png" },
+      { label: "Paper", href: "assets/live_imitation.pdf", icon: "assets/icons/pdf.png" },
       { label: "Code", href: "https://github.com/Aneeshers/live-imitation", icon: "assets/icons/github.png" },
       { label: "Tutorial", href: "https://github.com/Aneeshers/live-imitation/blob/master/docs/TUTORIAL.md", icon: "assets/icons/book.svg" },
       { label: "Video", href: "#minutes", icon: "assets/icons/video.svg" },
@@ -273,7 +273,7 @@ window.PAPER_SITE = {
     links: [
       { label: "Code", href: "https://github.com/Aneeshers/live-imitation" },
       { label: "Tutorial", href: "https://github.com/Aneeshers/live-imitation/blob/master/docs/TUTORIAL.md" },
-      { label: "Paper", href: "#" },
+      { label: "Paper", href: "assets/live_imitation.pdf" },
     ],
   },
 };

@@ -4,6 +4,8 @@
 // Reels need a server with range requests to seek the video (python's http.server has none), so for them set
 // BASE=https://aneeshers.github.io/live-imitation to render from the deployed site.
 // Animations (anim_wallclock, anim_results) are stepped with their seek(t) controller (script.js stores it as el.anim).
+// The fig2 step animations (anim_online, anim_deploy, anim_collapse) render the same way. MP4=1 also writes an
+// H.264 .mp4 next to each GIF (for posting on social media, where MP4 looks better than GIF).
 // Reels (reel_bow_arrow, reel_match_striking) are the session reels with their control bar, seeked frame by frame.
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -15,16 +17,23 @@ const FPS = 15, DPR = 1.5, WIDTH = 860, HOLD = 2.5;
 const ANIMS = [
   { name: 'anim_wallclock', sel: '.axis-anim', fig: '.fig1anim' },
   { name: 'anim_results', sel: '.results-anim', fig: '.fig6anim' },
+  { name: 'anim_online', sel: '[data-anim="online"]', fig: '[data-anim="online"] .fig2anim' },
+  { name: 'anim_deploy', sel: '[data-anim="deploy"]', fig: '[data-anim="deploy"] .fig2anim' },
+  { name: 'anim_collapse', sel: '[data-anim="collapse"]', fig: '[data-anim="collapse"] .fig2anim' },
 ].filter(a => !ONLY.length || ONLY.includes(a.name));
 const REELS = [
   { name: 'reel_bow_arrow', reel: 'bow' },
   { name: 'reel_match_striking', reel: 'match_ep' },
 ].filter(a => !ONLY.length || ONLY.includes(a.name));
-const REEL_FPS = 6, REEL_WIDTH = 420;
+// REEL_FPS, REEL_WIDTH and REEL_DPR override the README sizes, e.g. for a full-quality MP4 (with MP4=1 NOGIF=1)
+const REEL_FPS = +(process.env.REEL_FPS || 6), REEL_WIDTH = +(process.env.REEL_WIDTH || 420), REEL_DPR = +(process.env.REEL_DPR || 1);
 function toGif(dir, fps, gif, colors, video = false) {   // 64 colors keep a reel near 10 MB
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, '%04d.png'), '-vf',
+  if (!process.env.NOGIF) execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, '%04d.png'), '-vf',
     `crop=trunc(iw/2)*2:trunc(ih/2)*2,split[a][b];[a]palettegen=max_colors=${colors}:stats_mode=full[p];[b][p]paletteuse=dither=${video ? 'bayer:bayer_scale=5:diff_mode=rectangle' : 'none'}`,
     '-loop', '0', gif]);
+  if (process.env.MP4) execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', join(dir, '%04d.png'), '-vf',
+    'crop=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart',
+    gif.replace(/\.gif$/, '.mp4')]);
 }
 const prof = join(tmpdir(), 'li_render_' + Date.now());
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -47,7 +56,7 @@ await send('Page.navigate', { url: BASE + '/?phase=4' });
 await sleep(2500);
 await ev(`document.fonts.ready.then(() => {
   const s = document.createElement('style');
-  s.textContent = '.fontbar, .cite, .f1-replay, .f6-replay { display: none !important } * { transition: none !important; animation: none !important }';
+  s.textContent = '.fontbar, .cite, .f1-replay, .f6-replay, .fig2anim-replay { display: none !important } * { transition: none !important; animation: none !important }';
   document.head.appendChild(s); return 1; })`);
 await sleep(500);
 
@@ -72,7 +81,7 @@ for (const a of ANIMS) {
 
 // reels: a narrower page, so the GIF fits half of the README width
 if (REELS.length) {
-  await send('Emulation.setDeviceMetricsOverride', { width: REEL_WIDTH + 32, height: 1200, deviceScaleFactor: 1, mobile: false });
+  await send('Emulation.setDeviceMetricsOverride', { width: REEL_WIDTH + 32, height: 1200, deviceScaleFactor: REEL_DPR, mobile: false });
   await sleep(800);
 }
 for (const a of REELS) {
